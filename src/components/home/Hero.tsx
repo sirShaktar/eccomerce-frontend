@@ -1,4 +1,4 @@
-import { Play, ArrowRight, ShieldCheck, Headphones, Smile, Star, RefreshCw, Calendar } from 'lucide-react';
+import { Play, ArrowRight, ShieldCheck, Headphones, Smile, Star, Calendar } from 'lucide-react';
 import { motion } from 'framer-motion';
 import headphonesImg from '../../assets/headphones.jpg';
 
@@ -132,7 +132,7 @@ const Hero = () => {
             <img 
               src={headphonesImg} 
               alt="Wireless Headphones" 
-              className="w-full h-full object-contain drop-shadow-[0_20px_50px_rgba(139,92,246,0.4)] transform hover:scale-105 transition-transform duration-500" 
+              className="w-full h-full object-contain mix-blend-multiply drop-shadow-[0_20px_50px_rgba(139,92,246,0.4)] transform hover:scale-105 transition-transform duration-500" 
             />
           </div>
 
