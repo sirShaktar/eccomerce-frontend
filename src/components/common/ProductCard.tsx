@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Heart, ShoppingCart, Plus } from 'lucide-react';
+import { Heart, ShoppingBag, Plus } from 'lucide-react';
 import { useDispatch, useSelector } from 'react-redux';
 import { addToCart } from '../../features/cart/cartSlice';
 import { toggleWishlist } from '../../features/wishlist/wishlistSlice';
@@ -43,56 +43,68 @@ const ProductCard = ({ product, showDiscount, variant = 'shop' }: ProductCardPro
   };
 
   return (
-    <div className="group relative bg-[#0f172a] rounded-2xl p-4 border border-white/5 hover:border-primary/50 transition-all hover:-translate-y-1 shadow-lg flex flex-col">
+    <div className="group relative bg-[#090d1a]/80 hover:bg-[#0b0f19] rounded-2xl p-4 border border-white/5 hover:border-[#8b5cf6]/40 transition-all duration-300 shadow-xl flex flex-col hover:-translate-y-1">
+      {/* Discount Badge */}
       {showDiscount && hasDiscount && (
-        <div className="absolute top-4 left-4 z-10 bg-red-500 text-white text-[10px] font-bold px-2 py-1 rounded">
+        <div className="absolute top-4 left-4 z-10 bg-[#f43f5e] text-white text-[9px] font-black px-2 py-0.5 rounded-full">
           -{discountPct}%
         </div>
       )}
 
+      {/* Wishlist Button */}
       <button
         onClick={handleWishlist}
-        className={`absolute top-4 right-4 z-10 transition-colors ${isWishlisted ? 'text-red-500' : 'text-gray-400 hover:text-red-500'}`}
+        className={`absolute top-4 right-4 z-10 p-1.5 rounded-full bg-[#050816]/60 border border-white/5 transition-colors ${
+          isWishlisted ? 'text-[#f43f5e] border-[#f43f5e]/20' : 'text-gray-400 hover:text-[#f43f5e]'
+        }`}
       >
-        <Heart size={18} fill={isWishlisted ? 'currentColor' : 'none'} />
+        <Heart size={14} fill={isWishlisted ? 'currentColor' : 'none'} />
       </button>
 
-      <Link to={`/product/${product.id}`} className="w-full aspect-square bg-background/50 rounded-xl mb-4 overflow-hidden flex items-center justify-center p-4">
-        <img src={img} alt={product.title} className="w-full h-full object-contain mix-blend-screen group-hover:scale-110 transition-transform duration-500" />
+      {/* Image Container */}
+      <Link to={`/product/${product.id}`} className="w-full aspect-square bg-[#050816]/40 rounded-xl mb-4 overflow-hidden flex items-center justify-center p-4">
+        <img 
+          src={img} 
+          alt={product.title} 
+          className="max-w-full max-h-full object-contain mix-blend-screen brightness-110 group-hover:scale-105 transition-transform duration-500" 
+        />
       </Link>
 
-      <div className="space-y-2 flex-1 flex flex-col">
-        <Link to={`/product/${product.id}`} className="text-sm font-semibold text-white line-clamp-2 hover:text-primary transition-colors">
-          {product.title}
-        </Link>
-
-        {variant === 'deal' ? (
-          <div className="flex items-center gap-2">
-            <p className="text-primary font-bold">${price.toFixed(2)}</p>
-            {hasDiscount && <p className="text-xs text-muted line-through">${product.price.toFixed(2)}</p>}
+      <div className="space-y-2 flex-1 flex flex-col justify-between">
+        {/* Name and Rating */}
+        <div>
+          <Link 
+            to={`/product/${product.id}`} 
+            className="text-xs font-extrabold text-white line-clamp-1 hover:text-[#8b5cf6] transition-colors"
+          >
+            {product.title}
+          </Link>
+          
+          <div className="flex items-center gap-1 mt-1.5">
+            <span className="text-amber-500 text-[9px]">★</span>
+            <span className="text-[9px] text-gray-300 font-extrabold">{product.rating ?? 4.8}</span>
+            <span className="text-[9px] text-gray-500 font-semibold">({product.reviews ?? 120})</span>
           </div>
-        ) : (
-          <div className="flex items-center gap-1 mt-auto pt-2">
-            <span className="text-yellow-500 text-[10px]">★</span>
-            <span className="text-[10px] text-white font-medium">{product.rating ?? 4.8}</span>
-            <span className="text-[10px] text-muted">({product.reviews ?? 120})</span>
-          </div>
-        )}
+        </div>
 
-        <div className="flex items-center justify-between pt-1">
-          {variant === 'shop' && <p className="text-primary font-bold">${price.toFixed(2)}</p>}
-          {variant === 'deal' && (
-            <div className="flex items-center gap-1">
-              <span className="text-yellow-500 text-[10px]">★</span>
-              <span className="text-[10px] text-white font-medium">{product.rating ?? 4.8}</span>
-              <span className="text-[10px] text-muted">({product.reviews ?? 120})</span>
-            </div>
-          )}
+        {/* Price and Cart Button */}
+        <div className="flex items-center justify-between pt-3 border-t border-white/5 mt-2">
+          <div>
+            {hasDiscount ? (
+              <div className="flex items-baseline gap-1.5">
+                <span className="text-xs font-black text-white">${price.toFixed(2)}</span>
+                <span className="text-[9px] text-gray-500 line-through font-bold">${product.price.toFixed(2)}</span>
+              </div>
+            ) : (
+              <span className="text-xs font-black text-white">${price.toFixed(2)}</span>
+            )}
+          </div>
+          
           <button
             onClick={handleAddToCart}
-            className="w-8 h-8 rounded-full bg-primary/10 text-primary hover:bg-primary hover:text-white flex items-center justify-center transition-colors"
+            className="w-7 h-7 rounded-lg bg-gradient-to-tr from-[#8b5cf6] to-[#a855f7] hover:opacity-90 text-white flex items-center justify-center shadow-lg transition-transform active:scale-95 shrink-0"
           >
-            {variant === 'deal' ? <Plus size={14} /> : <ShoppingCart size={14} />}
+            {variant === 'deal' ? <Plus size={14} /> : <ShoppingBag size={14} />}
           </button>
         </div>
       </div>

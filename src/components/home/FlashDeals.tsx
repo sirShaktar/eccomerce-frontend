@@ -16,23 +16,23 @@ const FlashDeals = () => {
   }));
 
   return (
-    <div className="w-full max-w-7xl mx-auto px-4 md:px-6 py-12">
-      <div className="flex flex-col md:flex-row items-start md:items-center justify-between mb-8 gap-4">
-        <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
-          <h2 className="text-2xl font-bold text-white flex items-center gap-2">
-            Flash Deals <Zap className="text-yellow-500" fill="currentColor" size={24} />
+    <div className="w-full max-w-7xl mx-auto px-6 py-10">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-6 gap-4">
+        <div className="flex flex-wrap items-center gap-4">
+          <h2 className="text-xl font-extrabold text-white flex items-center gap-1">
+            Flash Deals <Zap className="text-amber-500 fill-amber-500" size={20} />
           </h2>
-          <div className="flex items-center gap-2 text-sm">
-            <span className="text-muted text-xs">Ends in</span>
+          <div className="flex items-center gap-2.5">
+            <span className="text-[10px] text-gray-500 font-extrabold uppercase tracking-wider">Ends in</span>
             <CountdownTimer />
           </div>
         </div>
-        <Link to="/deals" className="text-sm text-primary hover:text-white transition-colors flex items-center gap-1">
-          View All <span className="text-xs">→</span>
+        <Link to="/shop" className="text-xs font-bold text-[#8b5cf6] hover:text-white transition-colors flex items-center gap-1">
+          View All <span className="text-[10px]">→</span>
         </Link>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
         {dealProducts.map((product) => (
           <ProductCard key={product.id} product={product} showDiscount variant="deal" />
         ))}
